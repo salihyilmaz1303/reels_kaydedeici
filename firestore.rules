@@ -1,0 +1,25 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Sadece bu iki e-posta uygulamayı kullanabilir (küçük harf). Gerçek adresler Firebase konsolundaki kurallarda.
+    function member() {
+      return request.auth != null
+        && request.auth.token.email.lower() in ['SENIN@gmail.com', 'ARKADASIN@gmail.com'];
+    }
+
+    match /categories/{id} {
+      allow read, write: if member();
+    }
+    match /items/{id} {
+      allow read, write: if member();
+    }
+    match /users/{uid} {
+      allow read: if member();
+      allow write: if member() && request.auth.uid == uid;
+      // Gizli klasör: yalnızca sahibi okuyup yazabilir.
+      match /{rest=**} {
+        allow read, write: if member() && request.auth.uid == uid;
+      }
+    }
+  }
+}

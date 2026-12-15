@@ -1,0 +1,6 @@
+<resources>
+    <style name="Theme.ReelsKutusu" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:statusBarColor">#E8364F</item>
+        <item name="android:windowBackground">#FFF7F2</item>
+    </style>
+</resources>
